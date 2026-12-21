@@ -2,30 +2,33 @@
   "planos": [
     {
       "nome": "Essencial",
-      "resumo": "Uma página direta, para apresentar o negócio e receber contato.",
+      "resumo": "Uma projeto direta, para apresentar o negócio e receber contato.",
       "preco": "",
       "destaque": false,
       "ativo": true,
       "itens": [
-        "Página única e objetiva",
+        "Até seis páginas no menu",
         "Funciona bem no celular",
         "Apresentação dos serviços",
         "Botões de contato",
-        "Configuração básica de SEO"
+        "Configuração básica de SEO",
+        "2 reuniões de andamento inclusas"
       ]
     },
     {
-      "nome": "Profissional",
-      "resumo": "Várias páginas, para a marca que tem mais história para contar.",
+      "nome": "Plus",
+      "resumo": "Um projeto elaborado, para a marca que tem mais história para contar.",
       "preco": "",
       "destaque": true,
       "ativo": true,
       "itens": [
-        "Múltiplas páginas",
+        "Até oito páginas no menu",
         "Design personalizado",
+        "Botões de contato",
         "Seção de projetos ou portfólio",
-        "Integração com WhatsApp e redes",
-        "SEO e otimização de desempenho"
+        "Configuração de SEO",
+        "4 reuniões de andamento inclusas",
+        "3 meses de assistência inclusos"
       ]
     },
     {
@@ -35,11 +38,14 @@
       "destaque": false,
       "ativo": true,
       "itens": [
-        "Experiência visual exclusiva",
-        "Animações e interações",
-        "Estruturas e integrações especiais",
-        "Arquitetura personalizada",
-        "Acompanhamento próximo"
+        "Número ilimitado de páginas no menu",
+        "Design personalizado",
+        "Identidade visual inclusa",
+        "Botões de contato",
+        "Seção de projetos ou portfólio",
+        "Configuração de SEO",
+        "6 reuniões de andamento inclusas",
+        "6 meses de assistência inclusos"
       ]
     }
   ]
