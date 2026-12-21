@@ -37,7 +37,7 @@ const home = () => `${field}
     <section class="step hero"><div class="hero-in">
       <h1 class="fit" aria-label="Sua marca à altura."><span class="fit-line only-wide">Sua marca</span><span class="fit-line only-narrow">Sua</span><span class="fit-line only-narrow">marca</span><span class="fit-line">à altura.</span></h1>
       <div class="hero-foot">
-        <p>Eu desenho e programo sites que se mexem, respondem e fazem o cliente chamar.</p>
+        <p>Desenvolvedor de Sites, que fazem o seu negócio se destacar.</p>
         <div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('projetos.html', 'Ver projetos')}</div>
       </div>
     </div></section>
