@@ -1,12 +1,15 @@
-# Imagens do site
+# Pasta de imagens
 
-Coloque aqui as imagens que serão usadas no site. Os nomes abaixo já estão conectados ao layout:
+Esta pasta é o lugar para guardar as imagens locais do site.
 
-- hero-workspace.jpg — imagem principal da Home.
-- projeto-stefanelli.jpg — imagem do projeto Stefanelli Interiores.
-- projeto-nathalia.jpg — imagem do projeto Dra. Nathalia.
-- projeto-id.jpg — imagem do projeto ID Agência.
-- favicon.svg — ícone da aba do navegador.
+As imagens iniciais estão configuradas com URLs do Unsplash em `src/data/site.js`, para que o layout já tenha conteúdo visual assim que abrir. Para usar suas próprias fotos:
 
-Recomendação: imagens JPG ou WebP, em boa resolução e comprimidas para a web.
-Para trocar uma imagem, mantenha o mesmo nome de arquivo e substitua o arquivo nesta pasta.
+1. Coloque os arquivos nesta pasta, por exemplo `public/images/hero-workspace.jpg`.
+2. Abra `src/data/site.js`.
+3. Troque o endereço da imagem correspondente pelo caminho local:
+   - Home: `/images/hero-workspace.jpg`
+   - Stefanelli: `/images/projeto-stefanelli.jpg`
+   - Dra. Nathalia: `/images/projeto-nathalia.jpg`
+   - ID Agência: `/images/projeto-id.jpg`
+
+Prefira JPG ou WebP, em boa resolução e comprimidas para a web. Você pode manter os mesmos nomes para facilitar a manutenção.
