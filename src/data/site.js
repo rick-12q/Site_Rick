@@ -15,6 +15,7 @@ export const profile = {
 
 export const content = {
   heroEyebrow: "ESTRATÉGIA · DESIGN · DESENVOLVIMENTO",
+  heroImage: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
   heroTitle: "Sua marca merece um lugar à altura na internet.",
   heroText: "Sites pensados para apresentar o valor do seu negócio, transmitir confiança e transformar visitas em conversas.",
   aboutTitle: "Tecnologia com intenção. Design com propósito.",
@@ -28,7 +29,7 @@ export const projects = [
     name: "Stefanelli Interiores",
     category: "Arquitetura · Site institucional",
     description: "Uma presença digital elegante para valorizar projetos, apresentar o escritório e facilitar o contato com novos clientes.",
-    image: "/images/projeto-stefanelli.jpg",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
     alt: "Projeto de interiores contemporâneo",
     url: "https://stefanelliinteriores.com/",
     tag: "Institucional"
@@ -38,7 +39,7 @@ export const projects = [
     name: "Dra. Nathalia",
     category: "Saúde · Presença profissional",
     description: "Estrutura digital pensada para comunicar com clareza, acolher o visitante e aproximar profissionais e pacientes.",
-    image: "/images/projeto-nathalia.jpg",
+    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
     alt: "Ambiente profissional clean",
     url: "https://github.com/rick-12q/Site_Dra_Nathalia",
     tag: "Profissional"
@@ -48,7 +49,7 @@ export const projects = [
     name: "ID Agência",
     category: "Branding · Plataforma digital",
     description: "Um universo visual próprio para uma agência que transforma estratégia e identidade em comunicação.",
-    image: "/images/projeto-id.jpg",
+    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85",
     alt: "Composição editorial de identidade visual",
     url: "https://github.com/rick-12q/ID_WEBSITE",
     tag: "Marca"
