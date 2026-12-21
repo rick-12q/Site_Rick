@@ -29,11 +29,11 @@ const planCards = plans.map((p, i) => `
 
 app.innerHTML = `
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Luiz Henrique, início"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a>
+    <a class="brand" href="index.html" aria-label="Luiz Henrique, início"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#home" class="active">Home</a><a href="#projetos">Projetos</a><a href="#luiz">Luiz H.</a><a href="#planos">Planos</a><a href="#contato">Contato</a>
+      <a href="index.html">Home</a><a href="projetos.html">Projetos</a><a href="luiz.html">Luiz H.</a><a href="planos.html">Planos</a><a href="contato.html">Contato</a>
     </nav>
-    <div class="header-actions"><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema"><span class="theme-icon">☾</span></button><a class="header-cta" href="#contato">Vamos conversar <span>↗</span></a><button class="menu-toggle" aria-label="Abrir menu">☰</button></div>
+    <div class="header-actions"><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema"><span class="theme-icon">☾</span></button><a class="header-cta" href="contato.html">Vamos conversar <span>↗</span></a><button class="menu-toggle" aria-label="Abrir menu">☰</button></div>
   </header>
 
   <main>
@@ -43,7 +43,7 @@ app.innerHTML = `
           <div class="eyebrow"><span class="status-dot"></span>${content.heroEyebrow}</div>
           <h1>${content.heroTitle.split(' à altura')[0]} <em>à altura</em> na internet.</h1>
           <p class="hero-lead">${content.heroText}</p>
-          <div class="hero-actions"><a class="button button-dark" href="#contato">Começar um projeto <span>↗</span></a><a class="text-link" href="#projetos">Ver projetos <span>↓</span></a></div>
+          <div class="hero-actions"><a class="button button-dark" href="contato.html">Começar um projeto <span>↗</span></a><a class="text-link" href="projetos.html">Ver projetos <span>↓</span></a></div>
           <div class="hero-foot"><span class="mono">DESLIZE PARA EXPLORAR</span><span class="scroll-line"></span><span class="mono">23° 30' S · 47° 27' W</span></div>
         </div>
         <div class="hero-visual">
@@ -82,9 +82,29 @@ app.innerHTML = `
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a><span>© ${new Date().getFullYear()} · FEITO COM INTENÇÃO.</span><a href="#home">VOLTAR AO TOPO ↑</a></footer>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a><span>© ${new Date().getFullYear()} · FEITO COM INTENÇÃO.</span><a href="index.html">VOLTAR AO INÍCIO ↑</a></footer>
   <div class="toast" role="status" aria-live="polite"></div>
 `;
+
+
+const page = document.body.dataset.page || 'home';
+const pageSections = {
+  home: ['home', 'intro-strip', 'process-band', 'contato'],
+  projetos: ['projetos'],
+  luiz: ['luiz', 'process-band'],
+  planos: ['planos'],
+  contato: ['contato']
+};
+document.querySelectorAll('main > section').forEach(section => {
+  const key = section.id || (section.classList.contains('intro-strip') ? 'intro-strip' : section.classList.contains('process-band') ? 'process-band' : '');
+  if (!pageSections[page]?.includes(key)) section.remove();
+});
+const navTargets = { home: 'index.html', projetos: 'projetos.html', luiz: 'luiz.html', planos: 'planos.html', contato: 'contato.html' };
+document.querySelectorAll('.main-nav a').forEach(link => {
+  const active = link.getAttribute('href') === navTargets[page];
+  link.classList.toggle('active', active);
+  if (active) link.setAttribute('aria-current', 'page');
+});
 
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme-toggle');
