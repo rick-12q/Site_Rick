@@ -183,19 +183,13 @@ main{position:relative;z-index:1}
 .fx-big .w{display:inline-block;white-space:nowrap}
 .fx-big .l{display:inline-block;transform:translateY(.55em) scaleY(.2);transform-origin:50% 100%;opacity:0;transition:transform .7s cubic-bezier(.3,1.65,.5,1),opacity .2s;transition-delay:calc(var(--i)*32ms)}
 .fx-big.lit .l{transform:none;opacity:1}
-.fx-wave{font-weight:800;text-decoration:underline wavy transparent;text-decoration-thickness:.09em;text-underline-offset:.7em;text-decoration-skip-ink:none;transition:text-decoration-color .3s,text-underline-offset .8s cubic-bezier(.3,1.6,.5,1)}
-.fx-wave.lit{text-decoration-color:var(--red);text-underline-offset:.22em;transition-delay:.15s}
-[data-theme=dark] .fx-wave.lit{text-decoration-color:#FF5A4A}
-.sheet .fx-wave.lit{text-decoration-color:#FFC21A}
 .reel-list li:not(.on) .fx-mark,.sheet:not(.on) .fx-mark{background-size:0 88%;color:inherit;transition:none}
 .reel-list li:not(.on) .fx-big .l,.sheet:not(.on) .fx-big .l{transform:translateY(.55em) scaleY(.2);opacity:0;transition:none}
-.reel-list li:not(.on) .fx-wave,.sheet:not(.on) .fx-wave{text-decoration-color:transparent;text-underline-offset:.7em;transition:none}
 .reel-list li.on .fx-mark{transition-delay:.35s,.55s}.reel-list li.on .fx-big .l{transition-delay:calc(.3s + var(--i)*32ms)}
 .sheet .fx-big{color:#FFC21A}.sheet .fx-mark.lit{color:#fff}
 .compare .fx-mark.lit,.note .fx-mark.lit{color:#fff}
 .reel-list .fx-big{font-size:1.3em}
 .hero-foot p{max-width:none}.hero-foot .fx-big{display:block;font-size:2.3em;margin:.06em 0 .04em;line-height:.88}.solo-text .fx-big{font-size:1.3em}.say p .fx-big{line-height:1}
-@media(prefers-reduced-motion:reduce){.fx-mark{background-size:100% 88%;color:#fff}.fx-big .l{transform:none;opacity:1}.fx-wave{text-decoration-color:var(--red);text-underline-offset:.22em}}
 
 /* Rodapé */
 .foot{position:relative;z-index:2;background:#2B1700;color:#FFE3A0;padding:clamp(44px,7vw,110px) var(--pad) 34px}

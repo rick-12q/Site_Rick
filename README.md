@@ -41,9 +41,8 @@ Funciona nos textos de `src/pages.js`, nos textos dos projetos em `src/data/site
 | --- | --- |
 | `==texto==` | Marca-texto vermelho que passa por cima |
 | `^^texto^^` | Palavra gigante e vermelha que sobe letra por letra |
-| `~~texto~~` | Sublinhado ondulado que cai no lugar |
 
-Dá para pôr um dentro do outro: `~~sites pensados ^^para você^^~~`. O efeito toca quando o texto aparece na tela. Use pouco: um ou dois por frase.
+Dá para pôr um dentro do outro: `==sites pensados ^^para você^^==`. O efeito toca quando o texto aparece na tela. Use pouco: um ou dois por frase.
 
 ## Mudar textos, contatos e projetos
 

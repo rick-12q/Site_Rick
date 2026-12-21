@@ -48,7 +48,7 @@ export const projects = [
   },
   {
     id: 'id', name: 'ID', kind: 'Agência de identidade',
-    text: 'A marca da agência vira ~~cenário, navegação e movimento~~.',
+    text: 'A marca da agência vira cenário, navegação e movimento.',
     url: 'https://rick-12q.github.io/ID_WEBSITE/',
     scenes: [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
@@ -75,7 +75,7 @@ export const projects = [
   },
   {
     id: 'orbe', name: 'Produto em cena', kind: 'Lançamentos e lojas', concept: true,
-    text: 'Um produto só, ~~girando na mão~~ de quem rola a página.', url: '',
+    text: 'Um produto só, ==girando na mão== de quem rola a página.', url: '',
     scenes: [
       { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
       { title: 'A rolagem explica', text: 'Cada movimento mostra uma qualidade do produto.', d: [.65, .5], m: [.75, .5] }

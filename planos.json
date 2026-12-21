@@ -33,7 +33,7 @@
     },
     {
       "nome": "Sob medida",
-      "resumo": "Um site construído em volta de um objetivo ~~só seu~~.",
+      "resumo": "Um site construído em volta de um objetivo ^^só seu^^.",
       "preco": "",
       "destaque": false,
       "ativo": true,
