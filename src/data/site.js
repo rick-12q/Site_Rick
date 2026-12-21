@@ -26,7 +26,7 @@ export const messages = {
 export const projects = [
   {
     id: 'stefanelli', name: 'Stefanelli', kind: 'Arquitetura e interiores',
-    text: 'O escritório mostra obra por obra, com material, área e escopo de cada uma.',
+    text: 'O escritório mostra ==obra por obra==, com material, área e escopo de cada uma.',
     url: '', // o site está fora do ar; preencha para o botão "Visitar o site" aparecer
     scenes: [
       { title: 'A foto recebe', text: 'A obra ocupa a tela inteira antes de qualquer explicação.', d: [.83, .42], m: [.74, .3] },
@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     id: 'nathalia', name: 'Dra. Nathália', kind: 'Dermatologia',
-    text: 'Um site calmo como a consulta, com o agendamento sempre à mão.',
+    text: 'Um site calmo como a consulta, com o ^^agendamento^^ sempre à mão.',
     url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
     scenes: [
       { title: 'Título com foto dentro', text: 'A especialidade é a primeira coisa que se lê, preenchida com textura de pele.', d: [.8, .46], m: [.5, .66] },
@@ -48,7 +48,7 @@ export const projects = [
   },
   {
     id: 'id', name: 'ID', kind: 'Agência de identidade',
-    text: 'A marca da agência vira cenário, navegação e movimento.',
+    text: 'A marca da agência vira ~~cenário, navegação e movimento~~.',
     url: 'https://rick-12q.github.io/ID_WEBSITE/',
     scenes: [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
@@ -59,7 +59,7 @@ export const projects = [
   },
   {
     id: 'cardapio', name: 'Cardápio que vende', kind: 'Lanchonetes e restaurantes', concept: true,
-    text: 'O cliente monta o pedido no site e ele chega pronto no seu WhatsApp.', url: '',
+    text: 'O cliente monta o pedido no site e ele chega ==pronto no seu WhatsApp==.', url: '',
     scenes: [
       { title: 'Fome à primeira vista', text: 'O produto grande, a chamada curta e um botão.', d: [.68, .6], m: [.5, .62] },
       { title: 'Pedido montado', text: 'Escolheu, somou, enviou. Sem aplicativo e sem taxa por pedido.', d: [.5, .5], m: [.5, .5] }
@@ -67,7 +67,7 @@ export const projects = [
   },
   {
     id: 'agenda', name: 'Agenda aberta', kind: 'Estúdios, clínicas e salões', concept: true,
-    text: 'Horários livres na tela, reserva em dois toques.', url: '',
+    text: 'Horários livres na tela, reserva em ^^dois toques^^.', url: '',
     scenes: [
       { title: 'O calendário é a capa', text: 'Quem entra já vê quando pode ir.', d: [.855, .35], m: [.735, .748] },
       { title: 'Horário escolhido', text: 'A mensagem de reserva sai escrita, com dia e hora.', d: [.72, .35], m: [.4, .47] }
@@ -75,7 +75,7 @@ export const projects = [
   },
   {
     id: 'orbe', name: 'Produto em cena', kind: 'Lançamentos e lojas', concept: true,
-    text: 'Um produto só, girando na mão de quem rola a página.', url: '',
+    text: 'Um produto só, ~~girando na mão~~ de quem rola a página.', url: '',
     scenes: [
       { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
       { title: 'A rolagem explica', text: 'Cada movimento mostra uma qualidade do produto.', d: [.65, .5], m: [.75, .5] }

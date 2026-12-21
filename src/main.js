@@ -60,6 +60,20 @@ function fitTitle(h) {
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!live) { live = true; requestAnimationFrame(tick); } }, { passive: true });
 }
 
+/* Destaques: a palavra gigante sobe letra por letra, como os pinos; tudo acende quando entra na tela */
+$$('.fx-big').forEach(el => {
+  const txt = el.textContent; let i = 0; el.setAttribute('aria-label', txt);
+  el.innerHTML = txt.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--i:${i++}">${c}</span>`).join('')}</span>`).join('');
+});
+const fxs = $$('.fx');
+if (fxs.length) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('lit'); const r = e.target.getBoundingClientRect(); if (e.target.classList.contains('fx-big') && !document.querySelector('dialog[open]')) field?.splash(r.left + r.width / 2, r.top + r.height / 2, 40, 6); }
+    else e.target.classList.remove('lit');
+  }), { threshold: .85 });
+  fxs.forEach(el => io.observe(el));
+}
+
 /* Páginas */
 const start = {
   home() {

@@ -2,7 +2,7 @@
   "planos": [
     {
       "nome": "Essencial",
-      "resumo": "Uma projeto direto, para apresentar o negócio e receber contato.",
+      "resumo": "Um projeto direto, para apresentar o negócio e ==receber contato==.",
       "preco": "",
       "destaque": false,
       "ativo": true,
@@ -17,7 +17,7 @@
     },
     {
       "nome": "Plus",
-      "resumo": "Um projeto elaborado, para a marca que tem mais história para contar.",
+      "resumo": "Um projeto elaborado, para a marca que tem ^^mais história^^ para contar.",
       "preco": "",
       "destaque": true,
       "ativo": true,
@@ -33,7 +33,7 @@
     },
     {
       "nome": "Sob medida",
-      "resumo": "Um site construído em volta de um objetivo só seu.",
+      "resumo": "Um site construído em volta de um objetivo ~~só seu~~.",
       "preco": "",
       "destaque": false,
       "ativo": true,

@@ -33,6 +33,18 @@ Errou uma vírgula? A publicação para, o site antigo continua no ar e a aba **
 
 Envie um arquivo chamado `luiz.jpg` (ou `.png`, `.webp`) para `public/images`. Ela aparece na página Luiz H., desenhada na parede de pinos. Foto em pé, com o rosto no centro, funciona melhor.
 
+## Destacar palavras
+
+Funciona nos textos de `src/pages.js`, nos textos dos projetos em `src/data/site.js` e no `resumo` do `planos.json`:
+
+| Escreva | Efeito |
+| --- | --- |
+| `==texto==` | Marca-texto vermelho que passa por cima |
+| `^^texto^^` | Palavra gigante e vermelha que sobe letra por letra |
+| `~~texto~~` | Sublinhado ondulado que cai no lugar |
+
+Dá para pôr um dentro do outro: `~~sites pensados ^^para você^^~~`. O efeito toca quando o texto aparece na tela. Use pouco: um ou dois por frase.
+
 ## Mudar textos, contatos e projetos
 
 Contatos, mensagens do WhatsApp e projetos ficam em `src/data/site.js`. Os textos das páginas ficam em `src/pages.js`.

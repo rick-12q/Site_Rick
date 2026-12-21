@@ -2,6 +2,11 @@
 import { profile, messages, projects } from './data/site.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Destaques no texto:  ==marca-texto==   ^^gigante^^   ~~sublinhado~~  (podem ficar um dentro do outro)
+const rich = s => esc(s)
+  .replace(/\^\^(.+?)\^\^/g, '<strong class="fx fx-big">$1</strong>')
+  .replace(/==(.+?)==/g, '<mark class="fx fx-mark">$1</mark>')
+  .replace(/~~(.+?)~~/g, '<em class="fx fx-wave">$1</em>');
 export const wa = msg => `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(msg)}`;
 const ext = 'target="_blank" rel="noopener"';
 const nav = [['home', 'index.html', 'Home'], ['projetos', 'projetos.html', 'Projetos'], ['luiz', 'luiz.html', 'Luiz H.'], ['planos', 'planos.html', 'Planos'], ['contato', 'contato.html', 'Contato']];
@@ -37,16 +42,16 @@ const home = () => `${field}
     <section class="step hero"><div class="hero-in">
       <h1 class="fit" aria-label="Sua marca à altura."><span class="fit-line only-wide">Sua marca</span><span class="fit-line only-narrow">Sua</span><span class="fit-line only-narrow">marca</span><span class="fit-line">à altura.</span></h1>
       <div class="hero-foot">
-        <p>Desenvolvedor de Sites, que fazem o seu negócio se destacar.</p>
+        <p>${rich('Desenvolvedor de Sites, que fazem ^^o seu negócio^^ se destacar.')}</p>
         <div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('projetos.html', 'Ver projetos')}</div>
       </div>
     </div></section>
-    <section class="step"><div class="say"><h2>Primeiro, a estrutura.</h2><p>Definimos juntos como vai ser a forma do seu site e tudo que ele pode fazer.</p></div></section>
-    <section class="step"><div class="say"><h2>Depois, a sua cara.</h2><p>Cor, letra e movimento nascem do seu negócio para o seu negócio. Nada de modelo pronto.</p></div></section>
-    <section class="step"><div class="say"><h2>No bolso, inteiro.</h2><p>Seu cliente vai abrir no celular. O site já nasce pensando nele.</p></div></section>
+    <section class="step"><div class="say"><h2>Primeiro, a estrutura.</h2><p>${rich('Definimos ^^juntos^^ como vai ser a forma do seu site e ==tudo que ele pode fazer==.')}</p></div></section>
+    <section class="step"><div class="say"><h2>Depois, a sua cara.</h2><p>${rich('Cor, letra e movimento nascem ~~do seu negócio para o seu negócio~~. ^^Nada de modelo pronto.^^')}</p></div></section>
+    <section class="step"><div class="say"><h2>No bolso, inteiro.</h2><p>${rich('Seu cliente vai abrir ==no celular==. O site já nasce ^^pensando nele^^.')}</p></div></section>
     <section class="step"><div class="say"><h2>Já saíram da oficina.</h2>
       <ul class="picks">${projects.filter(p => !p.concept).map(p => `<li><a href="projetos.html#${p.id}" data-pick="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.kind)}</span></a></li>`).join('')}</ul></div></section>
-    <section class="step"><div class="say"><h2>E o cliente chama.</h2><p>É para isso que o site existe. Vamos construir o seu?</p><div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('planos.html', 'Ver planos')}</div></div></section>
+    <section class="step"><div class="say"><h2>E o cliente chama.</h2><p>${rich('É para isso que o site existe. ^^Vamos construir o seu?^^')}</p><div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('planos.html', 'Ver planos')}</div></div></section>
   </main>${footer}`;
 
 const pic = (p, k, eager) => `<picture><source media="(max-aspect-ratio: 4/5)" srcset="./images/projetos/${p.id}-${k}-m.webp"><img src="./images/projetos/${p.id}-${k}-d.webp" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></picture>`;
@@ -60,7 +65,7 @@ const projetos = () => `
         <li data-i="${i}"${i ? '' : ' class="on"'}>
           <h2>${esc(p.name)}</h2>
           <p class="kind">${esc(p.kind)}${p.concept ? '<em>Ideia, não é cliente</em>' : ''}</p>
-          <p>${esc(p.text)}</p>
+          <p>${rich(p.text)}</p>
           <a class="btn btn-red" href="#${p.id}" data-open="${p.id}"><span>${p.concept ? 'Entrar na ideia' : 'Entrar no projeto'}</span>${icon.go}</a>
         </li>`).join('')}</ol>
       <div class="ticks" aria-hidden="true">${projects.map(() => '<i></i>').join('')}</div>
@@ -72,7 +77,7 @@ const projetos = () => `
       ${p.scenes.map((s, k) => `<div class="layer" data-d="${s.d}" data-m="${s.m}">${pic(p, k + 1)}</div>`).join('')}
       <div class="layer layer-end"><div class="end">
         <h2>${p.concept ? 'Quer uma dessas?' : esc(p.name)}</h2>
-        <p>${p.concept ? 'Esta é uma ideia pronta para virar projeto. Dá para adaptar ao seu negócio.' : esc(p.text)}</p>
+        <p>${p.concept ? 'Esta é uma ideia pronta para virar projeto. Dá para adaptar ao seu negócio.' : rich(p.text)}</p>
         <div class="acts">${p.url ? `<a class="btn btn-ink" href="${esc(p.url)}" ${ext}><span>Visitar o site</span>${icon.go}</a>` : ''}${red(wa(messages.projeto(p.name)), 'Quero algo assim')}</div>
         <button class="next" type="button" data-next="${nx.id}"><span>Próximo</span><b>${esc(nx.name)}</b></button>
       </div></div>
@@ -87,7 +92,8 @@ const luiz = ({ photo }) => `${field}
   <main id="conteudo" class="solo${photo ? ' has-photo' : ''}"${photo ? ` data-photo="./images/${photo}"` : ''}>
     <h1 class="fit" aria-label="Luiz Henrique"><span class="fit-line">Luiz</span><span class="fit-line">Henrique</span></h1>
     <div class="solo-text">
-      <p>Estudo Engenharia de Controle e Automação na UNESP Sorocaba, e aprendi em uma das melhores universidades do Brasil a desenvolver sites pensados para você. Na era da Inteligência Artificial, ter um site diferente da maioria, faz você se destacar.</p>
+      <p>${rich('Estudo Engenharia de Controle e Automação na UNESP Sorocaba, e aprendi em ==uma das melhores universidades do Brasil== a desenvolver ~~sites pensados ^^para você^^~~.')}</p>
+      <p>${rich('Na era da Inteligência Artificial, ter um site ==diferente da maioria== faz você ^^se destacar^^.')}</p>
       <p>Também atuo na <a href="${profile.agency}" ${ext}>ID</a>, agência identidade.</p>
       <div class="acts">${plain('projetos.html', 'Ver projetos')}<a class="btn btn-line" href="${profile.instagram}" ${ext}><span>${profile.instagramLabel}</span></a></div>
     </div>
@@ -104,7 +110,7 @@ const planos = ({ plans }) => `${field}
       <div class="sheets" aria-live="polite">${plans.map((p, i) => `
         <article class="sheet" data-i="${i}">
           <h2>${esc(p.nome)}</h2>
-          <p>${esc(p.resumo)}</p>
+          <p>${rich(p.resumo)}</p>
           <ul>${p.itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
           <p class="price">${esc(p.preco || 'Sob consulta')}</p>
           ${red(wa(messages.plano(p.nome)), `Quero o ${esc(p.nome)}`)}
@@ -113,7 +119,7 @@ const planos = ({ plans }) => `${field}
     <section class="compare" aria-labelledby="t-comp">
       <h2 id="t-comp">Todos lado a lado</h2>
       <ul>${plans.map(p => `<li><h3>${esc(p.nome)}</h3><p>${p.itens.map(esc).join(', ').toLowerCase().replace(/seo/g, 'SEO').replace(/whatsapp/g, 'WhatsApp').replace(/^./, c => c.toUpperCase())}.</p><div><b>${esc(p.preco || 'Sob consulta')}</b><a href="${wa(messages.plano(p.nome))}" ${ext} aria-label="Falar sobre o plano ${esc(p.nome)} no WhatsApp">Falar sobre este</a></div></li>`).join('')}</ul>
-      <p class="note">O valor sai depois de uma conversa sobre o que o seu site precisa fazer.</p>
+      <p class="note">${rich('O valor sai depois de ==uma conversa== sobre o que o seu site precisa fazer.')}</p>
     </section>
   </main>${footer}`;
 
