@@ -125,6 +125,7 @@ export function createField(canvas, { still = false } = {}) {
 
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
+    dpr = Math.min(dpr, Math.sqrt(1.6e6 / (W * H))); // teto de pixels: tela grande não pode custar fluidez
     canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height);
     const nVC = Math.round(clamp(W / 17, 34, 88)), nVR = nVC * H / W;
     // No celular a barra do navegador muda a altura a toda hora: só refaz a malha quando a mudança é grande.
