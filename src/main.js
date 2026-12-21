@@ -47,7 +47,7 @@ app.innerHTML = `
           <div class="hero-foot"><span class="mono">DESLIZE PARA EXPLORAR</span><span class="scroll-line"></span><span class="mono">23° 30' S · 47° 27' W</span></div>
         </div>
         <div class="hero-visual">
-          <div class="hero-image-wrap"><img src="/images/hero-workspace.jpg" alt="Ambiente de trabalho criativo" onerror="this.style.opacity=0"><div class="hero-image-overlay"></div><span class="vertical-note">DIGITAL EXPERIENCES — 2026</span><div class="floating-card"><span class="floating-label">FOCO DO PROJETO</span><strong>Design que aproxima.<br>Sites que funcionam.</strong><span class="floating-line"></span><small>DO CONCEITO AO ONLINE</small></div></div>
+          <div class="hero-image-wrap"><img src="${content.heroImage}" alt="Ambiente de trabalho criativo" onerror="this.style.opacity=0"><div class="hero-image-overlay"></div><span class="vertical-note">DIGITAL EXPERIENCES — 2026</span><div class="floating-card"><span class="floating-label">FOCO DO PROJETO</span><strong>Design que aproxima.<br>Sites que funcionam.</strong><span class="floating-line"></span><small>DO CONCEITO AO ONLINE</small></div></div>
           <div class="visual-caption"><span>01 — 05</span><span>IDEIAS QUE GANHAM FORMA</span></div>
         </div>
       </div>
