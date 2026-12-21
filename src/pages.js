@@ -41,8 +41,8 @@ const home = () => `${field}
         <div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('projetos.html', 'Ver projetos')}</div>
       </div>
     </div></section>
-    <section class="step"><div class="say"><h2>Primeiro, a estrutura.</h2><p>O que o seu cliente precisa ver, e em que ordem.</p></div></section>
-    <section class="step"><div class="say"><h2>Depois, a sua cara.</h2><p>Cor, letra e movimento nascem do seu negócio. Nada de modelo pronto.</p></div></section>
+    <section class="step"><div class="say"><h2>Primeiro, a estrutura.</h2><p>Definimos juntos como vai ser a forma do seu site e tudo que ele pode fazer.</p></div></section>
+    <section class="step"><div class="say"><h2>Depois, a sua cara.</h2><p>Cor, letra e movimento nascem do seu negócio para o seu negócio. Nada de modelo pronto.</p></div></section>
     <section class="step"><div class="say"><h2>No bolso, inteiro.</h2><p>Seu cliente vai abrir no celular. O site já nasce pensando nele.</p></div></section>
     <section class="step"><div class="say"><h2>Já saíram da oficina.</h2>
       <ul class="picks">${projects.filter(p => !p.concept).map(p => `<li><a href="projetos.html#${p.id}" data-pick="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.kind)}</span></a></li>`).join('')}</ul></div></section>
@@ -87,8 +87,8 @@ const luiz = ({ photo }) => `${field}
   <main id="conteudo" class="solo${photo ? ' has-photo' : ''}"${photo ? ` data-photo="./images/${photo}"` : ''}>
     <h1 class="fit" aria-label="Luiz Henrique"><span class="fit-line">Luiz</span><span class="fit-line">Henrique</span></h1>
     <div class="solo-text">
-      <p>Estudo Engenharia de Controle e Automação na UNESP Sorocaba e construo sites. O raciocínio é o mesmo: alguém aperta, algo responde, e nada pode travar.</p>
-      <p>Também atuo na <a href="${profile.agency}" ${ext}>ID</a>, agência de identidade e comunicação.</p>
+      <p>Estudo Engenharia de Controle e Automação na UNESP Sorocaba, e aprendi em uma das melhores universidades do Brasil a desenvolver sites pensados para você. Na era da Inteligência Artificial, ter um site diferente da maioria, faz você se destacar.</p>
+      <p>Também atuo na <a href="${profile.agency}" ${ext}>ID</a>, agência identidade.</p>
       <div class="acts">${plain('projetos.html', 'Ver projetos')}<a class="btn btn-line" href="${profile.instagram}" ${ext}><span>${profile.instagramLabel}</span></a></div>
     </div>
   </main>${footer}`;
