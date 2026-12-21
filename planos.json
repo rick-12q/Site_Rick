@@ -1,0 +1,46 @@
+{
+  "planos": [
+    {
+      "nome": "Essencial",
+      "resumo": "Uma página direta, para apresentar o negócio e receber contato.",
+      "preco": "",
+      "destaque": false,
+      "ativo": true,
+      "itens": [
+        "Página única e objetiva",
+        "Funciona bem no celular",
+        "Apresentação dos serviços",
+        "Botões de contato",
+        "Configuração básica de SEO"
+      ]
+    },
+    {
+      "nome": "Profissional",
+      "resumo": "Várias páginas, para a marca que tem mais história para contar.",
+      "preco": "",
+      "destaque": true,
+      "ativo": true,
+      "itens": [
+        "Múltiplas páginas",
+        "Design personalizado",
+        "Seção de projetos ou portfólio",
+        "Integração com WhatsApp e redes",
+        "SEO e otimização de desempenho"
+      ]
+    },
+    {
+      "nome": "Sob medida",
+      "resumo": "Um site construído em volta de um objetivo só seu.",
+      "preco": "",
+      "destaque": false,
+      "ativo": true,
+      "itens": [
+        "Experiência visual exclusiva",
+        "Animações e interações",
+        "Estruturas e integrações especiais",
+        "Arquitetura personalizada",
+        "Acompanhamento próximo"
+      ]
+    }
+  ]
+}

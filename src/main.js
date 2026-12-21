@@ -1,129 +1,115 @@
+import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
 import './styles.css';
-import { profile, content, projects, plans, contact } from './data/site.js';
+import { createField } from './field.js';
+import * as S from './scenes.js';
+import { initReel } from './reel.js';
 
-const app = document.querySelector('#app');
-const whatsappUrl = (message = 'Olá! Gostaria de conversar sobre a criação de um site.') =>
-  profile.whatsapp ? `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(message)}` : profile.instagram;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const page = document.body.dataset.page, root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } } };
 
-const projectCards = projects.map((p) => `
-  <article class="project-card reveal">
-    <a class="project-image" href="${p.url || '#'}" target="_blank" rel="noreferrer" aria-label="Abrir projeto ${p.name}">
-      <img src="${p.image}" alt="${p.alt}" loading="lazy" onerror="this.style.opacity=0">
-      <span class="image-index">${p.number} / 03</span>
-      <span class="image-arrow">↗</span>
-    </a>
-    <div class="project-meta"><span>${p.category}</span><span>${p.tag}</span></div>
-    <h3>${p.name}</h3>
-    <p>${p.description}</p>
-    <a class="text-link" href="${p.url || '#'}" target="_blank" rel="noreferrer">Explorar projeto <span>↗</span></a>
-  </article>`).join('');
+/* Parede de pinos */
+const canvas = $('.field');
+let field = null;
+if (canvas) { try { field = createField(canvas, { still }); } catch (e) { console.warn('Sem WebGL2, usando fundo simples.', e); } if (!field) canvas.remove(); }
 
-const planCards = plans.map((p, i) => `
-  <article class="plan-card reveal ${i === 1 ? 'featured' : ''}">
-    <div class="plan-top"><span class="mono">${p.index} / 03</span><span class="plan-note">${p.note}</span></div>
-    <h3>${p.name}</h3><p class="plan-description">${p.description}</p>
-    <div class="plan-price">Vamos conversar<span>sobre seu projeto</span></div>
-    <ul>${p.features.map(f => `<li><span>＋</span>${f}</li>`).join('')}</ul>
-    <a class="button ${i === 1 ? 'button-dark' : 'button-outline'}" href="${whatsappUrl('Olá! Quero saber mais sobre o plano ' + p.name + '.')}" target="_blank" rel="noreferrer">Tenho interesse <span>↗</span></a>
-  </article>`).join('');
+/* Luz da oficina (tema) */
+const lamp = $('.lamp');
+const setLight = (dark, now) => { if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme; lamp.setAttribute('aria-checked', String(!dark)); $('meta[name=theme-color]').content = dark ? '#1C0F02' : '#FFC21A'; field?.night(dark, now); };
+setLight(store.get('lh-theme') === 'dark', true);
+lamp.addEventListener('click', () => { const d = root.dataset.theme !== 'dark'; store.set('lh-theme', d ? 'dark' : 'light'); setLight(d); });
 
-app.innerHTML = `
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Luiz Henrique, início"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html">Home</a><a href="projetos.html">Projetos</a><a href="luiz.html">Luiz H.</a><a href="planos.html">Planos</a><a href="contato.html">Contato</a>
-    </nav>
-    <div class="header-actions"><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema"><span class="theme-icon">☾</span></button><a class="header-cta" href="contato.html">Vamos conversar <span>↗</span></a><button class="menu-toggle" aria-label="Abrir menu">☰</button></div>
-  </header>
+/* Menu do celular */
+const menuBtn = $('.menu-btn'), menu = $('.nav');
+const setMenu = open => { root.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.firstElementChild.textContent = open ? 'Fechar' : 'Menu'; };
+menuBtn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+menu.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
+addEventListener('pageshow', () => setMenu(false));
 
-  <main>
-    <section class="hero section-pad" id="home">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span>${content.heroEyebrow}</div>
-          <h1>${content.heroTitle.split(' à altura')[0]} <em>à altura</em> na internet.</h1>
-          <p class="hero-lead">${content.heroText}</p>
-          <div class="hero-actions"><a class="button button-dark" href="contato.html">Começar um projeto <span>↗</span></a><a class="text-link" href="projetos.html">Ver projetos <span>↓</span></a></div>
-          <div class="hero-foot"><span class="mono">DESLIZE PARA EXPLORAR</span><span class="scroll-line"></span><span class="mono">23° 30' S · 47° 27' W</span></div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-image-wrap"><img src="${content.heroImage}" alt="Ambiente de trabalho criativo" onerror="this.style.opacity=0"><div class="hero-image-overlay"></div><span class="vertical-note">DIGITAL EXPERIENCES — 2026</span><div class="floating-card"><span class="floating-label">FOCO DO PROJETO</span><strong>Design que aproxima.<br>Sites que funcionam.</strong><span class="floating-line"></span><small>DO CONCEITO AO ONLINE</small></div></div>
-          <div class="visual-caption"><span>01 — 05</span><span>IDEIAS QUE GANHAM FORMA</span></div>
-        </div>
-      </div>
-      <div class="hero-bottom"><span>DESENVOLVIMENTO WEB INDEPENDENTE</span><span>CRIADO COM INTENÇÃO <b>✳</b></span><span>${profile.location.toUpperCase()}</span></div>
-    </section>
+/* Títulos que se ajustam à largura mudando a largura da própria letra */
+function fitTitle(h) {
+  const lines = $$('.fit-line', h).map(el => {
+    const text = el.textContent; el.textContent = ''; el.setAttribute('aria-hidden', 'true');
+    const ls = [...text].map(c => { const s = document.createElement('span'); s.textContent = c === ' ' ? '\u00a0' : c; el.append(s); return s; });
+    return { el, ls, base: 100, w: ls.map(() => 100), cur: ls.map(() => 100) };
+  });
+  const put = (l, i, v) => { l.ls[i].style.fontVariationSettings = `"wdth" ${v.toFixed(1)}`; };
+  const fit = () => lines.forEach(l => {
+    if (!l.el.offsetParent) return; const room = l.el.clientWidth; let a = 50, b = 150;
+    const measure = v => { l.ls.forEach((_, i) => put(l, i, v)); return l.ls.reduce((t, s) => t + s.getBoundingClientRect().width, 0); };
+    for (let k = 0; k < 8; k++) { const m = (a + b) / 2; if (measure(m) > room) b = m; else a = m; }
+    l.el.style.justifyContent = a > 149 ? 'flex-start' : ''; l.base = a; l.cur.fill(a); l.w.fill(a); l.ls.forEach((_, i) => put(l, i, a));
+  });
+  fit(); addEventListener('resize', fit); h.classList.add('ready');
+  if (still || !matchMedia('(hover: hover)').matches) return;
+  let mx = -1e4, my = -1e4, live = false;
+  const tick = () => {
+    let busy = false;
+    for (const l of lines) {
+      if (!l.el.offsetParent) continue; const r = l.el.getBoundingClientRect(), near = clamp(1 - Math.abs(my - (r.top + r.height / 2)) / (r.height * 1.1)); let sum = 0;
+      const want = l.ls.map((s, i) => { const x = r.left + (i + .5) / l.ls.length * r.width, k = Math.exp(-(((mx - x) / (r.width * .13)) ** 2)) * near; const v = l.base * (1 + k * .75); sum += v; return v; });
+      const f = l.base * l.ls.length / sum;
+      want.forEach((v, i) => { v = clamp(v * f, 50, 150); const d = v - l.cur[i]; if (Math.abs(d) > .15) { l.cur[i] += d * .14; put(l, i, l.cur[i]); busy = true; } });
+    }
+    live = busy; if (busy) requestAnimationFrame(tick);
+  };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!live) { live = true; requestAnimationFrame(tick); } }, { passive: true });
+}
 
-    <section class="intro-strip"><p>Não é só sobre estar online. <span>É sobre como sua marca é percebida.</span></p><span class="strip-symbol">✳</span></section>
-
-    <section class="projects-section section-pad" id="projetos">
-      <div class="section-heading reveal"><div><span class="eyebrow">01 — TRABALHOS SELECIONADOS</span><h2>Projetos que<br><em>ganham presença.</em></h2></div><p>Cada projeto começa entendendo a marca, o público e o que precisa acontecer quando alguém acessa o site.</p></div>
-      <div class="projects-grid">${projectCards}</div>
-      <div class="section-end"><span class="mono">UMA SELEÇÃO DE PROJETOS</span><a href="#contato" class="text-link">Seu projeto pode ser o próximo <span>↗</span></a></div>
-    </section>
-
-    <section class="about-section section-pad" id="luiz">
-      <div class="about-left reveal"><span class="eyebrow">02 — QUEM ESTÁ POR TRÁS</span><div class="about-monogram">LH<span>.</span></div><div class="about-caption"><span>LUiz HENRIQUE</span><span>DESIGN · CÓDIGO · IDEIAS</span></div></div>
-      <div class="about-content reveal"><span class="eyebrow">PRAZER, SOU O LUIZ.</span><h2>Entre lógica e estética, <em>existe um bom site.</em></h2><p>${content.aboutText}</p><p>${content.aboutExtra}</p><div class="about-facts"><div><strong>UNESP</strong><span>Engenharia de Controle<br>e Automação</span></div><div><strong>ID</strong><span>Agência de identidade<br>e comunicação</span></div><div><strong>SP</strong><span>Projetos para marcas<br>em qualquer lugar</span></div></div><a class="text-link" href="${profile.personalInstagram}" target="_blank" rel="noreferrer">Acompanhe minha jornada <span>↗</span></a></div>
-    </section>
-
-    <section class="process-band"><div class="eyebrow">DO PRIMEIRO PAPO AO LANÇAMENTO</div><div class="process-items"><div><span>01</span><strong>Entender</strong><small>Objetivo e contexto</small></div><b>→</b><div><span>02</span><strong>Planejar</strong><small>Estrutura e direção</small></div><b>→</b><div><span>03</span><strong>Criar</strong><small>Design e desenvolvimento</small></div><b>→</b><div><span>04</span><strong>Publicar</strong><small>Seu site no ar</small></div></div></section>
-
-    <section class="plans-section section-pad" id="planos">
-      <div class="section-heading reveal"><div><span class="eyebrow">03 — FORMAS DE TRABALHAR</span><h2>Um formato para<br><em>cada momento.</em></h2></div><p>O escopo e o investimento são definidos de acordo com as necessidades reais do projeto. Sem pacote engessado.</p></div>
-      <div class="plans-grid">${planCards}</div>
-      <p class="plans-footnote">Todos os projetos incluem alinhamento inicial e proposta personalizada. Valores definidos após entender o escopo.</p>
-    </section>
-
-    <section class="contact-section section-pad" id="contato">
-      <div class="contact-top"><span class="eyebrow">04 — O PRÓXIMO PASSO COMEÇA AQUI</span><span class="contact-star">✳</span></div>
-      <div class="contact-main"><h2>${contact.title.split('ideia')[0]}<em>ideia</em> do papel?</h2><p>${contact.text}</p><a class="button button-light" href="${whatsappUrl()}" target="_blank" rel="noreferrer">Iniciar conversa <span>↗</span></a></div>
-      <div class="contact-bottom"><div><span class="mono">INSTAGRAM</span><a href="${profile.instagram}" target="_blank" rel="noreferrer">${contact.instagramLabel} ↗</a></div><div><span class="mono">LOCALIZAÇÃO</span><strong>${profile.location}</strong></div><div><span class="mono">STATUS</span><strong><i class="status-dot"></i> ${profile.availability}</strong></div></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">LH.</span><span class="brand-name">Luiz Henrique<small>WEB DESIGN & DEVELOPMENT</small></span></a><span>© ${new Date().getFullYear()} · FEITO COM INTENÇÃO.</span><a href="index.html">VOLTAR AO INÍCIO ↑</a></footer>
-  <div class="toast" role="status" aria-live="polite"></div>
-`;
-
-
-const page = document.body.dataset.page || 'home';
-const pageSections = {
-  home: ['home', 'intro-strip', 'process-band', 'contato'],
-  projetos: ['projetos'],
-  luiz: ['luiz', 'process-band'],
-  planos: ['planos'],
-  contato: ['contato']
+/* Páginas */
+const start = {
+  home() {
+    const steps = $$('.step'), texts = steps.map(s => s.firstElementChild);
+    field?.scenes([S.waves, S.wire, S.site('stefanelli'), S.phone('nathalia'), S.site('nathalia'), S.chat]);
+    field?.preload(['stefanelli-1-d', 'nathalia-1-m', 'nathalia-1-d', 'id-1-d'].map(n => `./images/projetos/${n}.webp`));
+    const on = () => {
+      const y = scrollY, vh = innerHeight; let p = 0;
+      steps.forEach((s, i) => { if (!i) return; const a = steps[i - 1], end = a.offsetTop + a.offsetHeight - vh, go = s.offsetTop; const t = clamp((y - end) / Math.max(1, go - end)); p += t; texts[i - 1].style.opacity = 1 - clamp(t * 2.6 - .25); });
+      field?.go(p);
+    };
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
+    $$('[data-pick]').forEach(a => ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => {
+      $$('[data-pick]').forEach(b => b.classList.toggle('on', a === b)); field?.live(4, `./images/projetos/${a.dataset.pick}-1-d.webp`);
+      if (t === 'pointerenter') field?.splash(innerWidth * .72, innerHeight * .5, 34, 12);
+    })));
+  },
+  projetos() { initReel({ still }); },
+  luiz() { const m = $('main'); field?.scenes([S.initials(m.dataset.photo)]); },
+  planos() {
+    const radios = $$('.dial input'), knob = $('.knob'), dial = $('.dial'), sheets = $$('.sheet'), n = radios.length, gap = Math.min(30, 110 / Math.max(1, n - 1));
+    field?.scenes(radios.map((_, i) => S.planScene(i, n)));
+    const angle = i => (i - (n - 1) / 2) * gap;
+    const set = (i, first) => { radios[i].checked = true; knob.style.transform = `rotate(${angle(i)}deg)`; sheets.forEach((s, k) => { s.classList.toggle('on', k === i); s.inert = k !== i; }); if (first) field?.jump(i); else field?.go(i); };
+    radios.forEach((r, i) => r.addEventListener('change', () => set(i))); set(Math.max(0, radios.findIndex(r => r.checked)), true);
+    let drag = false, turned = false; const aim = e => { const b = knob.getBoundingClientRect(), a = Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; const i = clamp(Math.round(a / gap + (n - 1) / 2), 0, n - 1); if (!radios[i].checked) { turned = true; set(i); } };
+    knob.addEventListener('pointerdown', e => { drag = true; turned = false; knob.setPointerCapture(e.pointerId); dial.classList.add('held'); });
+    knob.addEventListener('pointermove', e => drag && aim(e)); ['pointerup', 'pointercancel'].forEach(t => knob.addEventListener(t, () => { drag = false; dial.classList.remove('held'); }));
+    knob.addEventListener('click', () => { if (!turned) set((radios.findIndex(r => r.checked) + 1) % n); });
+  },
+  contato() {
+    field?.scenes([S.calm]);
+    const big = $('.big'); big.addEventListener('pointerdown', () => { const r = big.getBoundingClientRect(); field?.splash(r.left + r.width / 2, r.top + r.height / 2, 260, 13); });
+    $('.form').addEventListener('submit', e => {
+      e.preventDefault(); const f = e.currentTarget, d = new FormData(f), extra = d.get('msg').trim();
+      open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Olá, Luiz! Aqui é ${d.get('nome').trim()}. Preciso de: ${d.get('assunto')}.${extra ? `\n\n${extra}` : ''}`)}`, '_blank', 'noopener');
+    });
+  }
 };
-document.querySelectorAll('main > section').forEach(section => {
-  const key = section.id || (section.classList.contains('intro-strip') ? 'intro-strip' : section.classList.contains('process-band') ? 'process-band' : '');
-  if (!pageSections[page]?.includes(key)) section.remove();
-});
-const navTargets = { home: 'index.html', projetos: 'projetos.html', luiz: 'luiz.html', planos: 'planos.html', contato: 'contato.html' };
-document.querySelectorAll('.main-nav a').forEach(link => {
-  const active = link.getAttribute('href') === navTargets[page];
-  link.classList.toggle('active', active);
-  if (active) link.setAttribute('aria-current', 'page');
-});
+start[page]?.();
 
-const root = document.documentElement;
-const themeButton = document.querySelector('.theme-toggle');
-const savedTheme = localStorage.getItem('lh-theme');
-if (savedTheme) root.dataset.theme = savedTheme;
-const syncTheme = () => { themeButton.querySelector('.theme-icon').textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; };
-syncTheme();
-themeButton.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('lh-theme', root.dataset.theme);
-  syncTheme();
-});
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
-menuButton.addEventListener('click', () => { nav.classList.toggle('open'); menuButton.textContent = nav.classList.contains('open') ? '×' : '☰'; });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-const sections = [...document.querySelectorAll('main section[id]')];
-const navLinks = [...nav.querySelectorAll('a')];
-const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id)); }), { rootMargin: '-35% 0px -55% 0px' });
-sections.forEach(section => sectionObserver.observe(section));
+/* Cada botão vermelho dá um tranco na parede */
+document.addEventListener('pointerdown', e => { const b = e.target.closest('.btn'); if (b) field?.splash(e.clientX, e.clientY, 120, 8); });
+
+/* Só anima o que está à vista */
+if (field) {
+  let seen = true; const foot = $('.foot');
+  const run = () => (seen && !document.hidden ? field.start() : field.stop());
+  document.addEventListener('visibilitychange', run);
+  addEventListener('scroll', () => { const v = foot.getBoundingClientRect().top > 0; if (v !== seen) { seen = v; run(); } }, { passive: true });
+  run();
+}
+document.fonts.load('900 40px "Anybody Variable"').then(() => { $$('.fit').forEach(fitTitle); }, () => { $$('.fit').forEach(h => h.classList.add('ready')); });

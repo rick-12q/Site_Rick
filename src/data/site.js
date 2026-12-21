@@ -1,87 +1,84 @@
 // CENTRAL DE CONTEÚDO
-// Altere textos, links, planos e imagens deste arquivo sem precisar mexer no layout.
-// Imagens devem ficar em public/images. Use caminhos como "/images/meu-projeto.jpg".
+// Textos, contatos e projetos ficam aqui. Os planos ficam no arquivo planos.json, na raiz do repositório.
 
 export const profile = {
-  name: "Luiz Henrique",
-  role: "Desenvolvimento web independente",
-  location: "Sorocaba, SP · Brasil",
-  instagram: "https://www.instagram.com/somosid_/",
-  personalInstagram: "https://www.instagram.com/lhcm._/",
-  // Inclua seu número com DDI + DDD, somente números. Ex.: 5515999999999
-  whatsapp: "",
-  availability: "Disponível para novos projetos"
+  name: 'Luiz Henrique',
+  location: 'Sorocaba, SP',
+  instagram: 'https://www.instagram.com/lhcm._/',
+  instagramLabel: '@lhcm._',
+  agency: 'https://www.instagram.com/somosid_/',
+  agencyLabel: '@somosid_',
+  whatsapp: '5515996988669', // DDI + DDD + número, só dígitos
+  whatsappLabel: '(15) 99698-8669',
+  url: 'https://rick-12q.github.io/Site_Rick/'
 };
 
-export const content = {
-  heroEyebrow: "ESTRATÉGIA · DESIGN · DESENVOLVIMENTO",
-  heroImage: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
-  heroTitle: "Sua marca merece um lugar à altura na internet.",
-  heroText: "Sites pensados para apresentar o valor do seu negócio, transmitir confiança e transformar visitas em conversas.",
-  aboutTitle: "Tecnologia com intenção. Design com propósito.",
-  aboutText: "Sou Luiz Henrique, estudante de Engenharia de Controle e Automação na UNESP Sorocaba e desenvolvedor de experiências digitais. Uno olhar técnico, organização e sensibilidade visual para construir sites que fazem sentido para cada negócio.",
-  aboutExtra: "Também atuo na ID Agência, conectando identidade, comunicação e presença digital."
+export const messages = {
+  geral: 'Olá, Luiz! Vi seu site e quero conversar sobre um projeto.',
+  plano: nome => `Olá, Luiz! Vi seu site e quero saber mais sobre o plano ${nome}.`,
+  projeto: nome => `Olá, Luiz! Vi o projeto ${nome} no seu site e quero algo nessa linha.`
 };
 
+// PROJETOS
+// As imagens ficam em public/images/projetos com o nome  id-1-d.webp (computador) e id-1-m.webp (celular).
+// Cada cena tem uma legenda e o ponto por onde a tela "entra" para chegar à próxima:
+//   d: [x, y] no computador e m: [x, y] no celular, de 0 (esquerda/topo) a 1 (direita/base).
 export const projects = [
   {
-    number: "01",
-    name: "Stefanelli Interiores",
-    category: "Arquitetura · Site institucional",
-    description: "Uma presença digital elegante para valorizar projetos, apresentar o escritório e facilitar o contato com novos clientes.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
-    alt: "Projeto de interiores contemporâneo",
-    url: "https://stefanelliinteriores.com/",
-    tag: "Institucional"
+    id: 'stefanelli', name: 'Stefanelli', kind: 'Arquitetura e interiores',
+    text: 'O escritório mostra obra por obra, com material, área e escopo de cada uma.',
+    url: '', // o site está fora do ar; preencha para o botão "Visitar o site" aparecer
+    scenes: [
+      { title: 'A foto recebe', text: 'A obra ocupa a tela inteira antes de qualquer explicação.', d: [.83, .42], m: [.74, .3] },
+      { title: 'Três portas de entrada', text: 'Residencial, comercial e corporativo. Cada cliente acha o seu caminho.', d: [.29, .45], m: [.5, .62] },
+      { title: 'Filtro por tipo de obra', text: 'A galeria se reorganiza no toque, sem recarregar a página.', d: [.5, .33], m: [.5, .42] },
+      { title: 'Ficha completa', text: 'Materiais, metragem e escopo ao lado da foto.', d: [.31, .47], m: [.5, .15] }
+    ]
   },
   {
-    number: "02",
-    name: "Dra. Nathalia",
-    category: "Saúde · Presença profissional",
-    description: "Estrutura digital pensada para comunicar com clareza, acolher o visitante e aproximar profissionais e pacientes.",
-    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
-    alt: "Ambiente profissional clean",
-    url: "https://github.com/rick-12q/Site_Dra_Nathalia",
-    tag: "Profissional"
+    id: 'nathalia', name: 'Dra. Nathália', kind: 'Dermatologia',
+    text: 'Um site calmo como a consulta, com o agendamento sempre à mão.',
+    url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
+    scenes: [
+      { title: 'Título com foto dentro', text: 'A especialidade é a primeira coisa que se lê, preenchida com textura de pele.', d: [.8, .46], m: [.5, .66] },
+      { title: 'O cartão gira com a rolagem', text: 'De um lado, a médica. Do outro, o convite para marcar a avaliação.', d: [.53, .47], m: [.47, .5] },
+      { title: 'Busca de tratamentos', text: 'Filtro por área e pesquisa pelo nome, tudo na mesma tela.', d: [.2, .87], m: [.5, .72] },
+      { title: 'A clínica antes da visita', text: 'O paciente conhece o espaço e já sabe como chegar.', d: [.5, .82], m: [.5, .7] }
+    ]
   },
   {
-    number: "03",
-    name: "ID Agência",
-    category: "Branding · Plataforma digital",
-    description: "Um universo visual próprio para uma agência que transforma estratégia e identidade em comunicação.",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85",
-    alt: "Composição editorial de identidade visual",
-    url: "https://github.com/rick-12q/ID_WEBSITE",
-    tag: "Marca"
+    id: 'id', name: 'ID', kind: 'Agência de identidade',
+    text: 'A marca da agência vira cenário, navegação e movimento.',
+    url: 'https://rick-12q.github.io/ID_WEBSITE/',
+    scenes: [
+      { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
+      { title: 'Serviço por necessidade', text: 'O visitante diz o que precisa e a página mostra o serviço certo.', d: [.3, .82], m: [.5, .8] },
+      { title: 'A jornada em oito passos', text: 'O processo da agência vira uma linha que dá para percorrer.', d: [.78, .4], m: [.8, .22] },
+      { title: 'A letra conta a história', text: 'O I de Isa e o d de Duda se encaixam no logotipo.', d: [.78, .5], m: [.4, .5] }
+    ]
+  },
+  {
+    id: 'cardapio', name: 'Cardápio que vende', kind: 'Lanchonetes e restaurantes', concept: true,
+    text: 'O cliente monta o pedido no site e ele chega pronto no seu WhatsApp.', url: '',
+    scenes: [
+      { title: 'Fome à primeira vista', text: 'O produto grande, a chamada curta e um botão.', d: [.68, .6], m: [.5, .62] },
+      { title: 'Pedido montado', text: 'Escolheu, somou, enviou. Sem aplicativo e sem taxa por pedido.', d: [.5, .5], m: [.5, .5] }
+    ]
+  },
+  {
+    id: 'agenda', name: 'Agenda aberta', kind: 'Estúdios, clínicas e salões', concept: true,
+    text: 'Horários livres na tela, reserva em dois toques.', url: '',
+    scenes: [
+      { title: 'O calendário é a capa', text: 'Quem entra já vê quando pode ir.', d: [.855, .35], m: [.735, .748] },
+      { title: 'Horário escolhido', text: 'A mensagem de reserva sai escrita, com dia e hora.', d: [.72, .35], m: [.4, .47] }
+    ]
+  },
+  {
+    id: 'orbe', name: 'Produto em cena', kind: 'Lançamentos e lojas', concept: true,
+    text: 'Um produto só, girando na mão de quem rola a página.', url: '',
+    scenes: [
+      { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
+      { title: 'A rolagem explica', text: 'Cada movimento mostra uma qualidade do produto.', d: [.65, .5], m: [.75, .5] }
+    ]
   }
 ];
-
-export const plans = [
-  {
-    name: "Essencial",
-    index: "01",
-    description: "Para apresentar seu negócio com clareza e profissionalismo.",
-    features: ["Página única e objetiva", "Layout responsivo", "Apresentação dos serviços", "Botões de contato", "Configuração básica de SEO"],
-    note: "Ideal para começar"
-  },
-  {
-    name: "Profissional",
-    index: "02",
-    description: "Para marcas que precisam de mais espaço para contar sua história.",
-    features: ["Múltiplas páginas", "Design personalizado", "Seção de projetos ou portfólio", "Integração com WhatsApp e redes", "SEO e otimização de desempenho"],
-    note: "Mais possibilidades"
-  },
-  {
-    name: "Sob medida",
-    index: "03",
-    description: "Uma solução construída em torno de um objetivo específico.",
-    features: ["Experiência visual exclusiva", "Animações e interações", "Estruturas e integrações especiais", "Arquitetura personalizada", "Acompanhamento próximo"],
-    note: "Para projetos especiais"
-  }
-];
-
-export const contact = {
-  title: "Vamos tirar sua ideia do papel?",
-  text: "Conte um pouco sobre seu negócio. A gente conversa sobre o que faz sentido para sua presença digital.",
-  instagramLabel: "@somosid_"
-};
