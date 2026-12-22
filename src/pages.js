@@ -49,17 +49,18 @@ const home = () => `${field}
     <section class="step"><div class="say"><h2>Depois, a sua cara.</h2><p>${rich('Cor, letra e movimento nascem do seu negócio para o seu negócio. ^^Nada de modelo pronto.^^')}</p></div></section>
     <section class="step"><div class="say"><h2>No bolso, inteiro.</h2><p>${rich('Seu cliente vai abrir ==no celular==. O site já nasce ^^pensando nele^^.')}</p></div></section>
     <section class="step"><div class="say"><h2>Já saíram da oficina.</h2>
-      <ul class="picks">${projects.filter(p => !p.concept).map(p => `<li><a href="projetos.html#${p.id}" data-pick="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.kind)}</span></a></li>`).join('')}</ul></div></section>
+      <ul class="picks">${projects.filter(p => !p.concept).map(p => `<li><a href="projetos.html#${p.id}" data-pick="${p.id}"><b>${esc(p.area)}</b></a></li>`).join('')}</ul></div></section>
     <section class="step"><div class="say"><h2>E o cliente chama.</h2><p>${rich('É para isso que o site existe. ^^Vamos construir o seu?^^')}</p><div class="acts">${red(wa(messages.geral), 'Chamar no WhatsApp')}${plain('planos.html', 'Ver planos')}</div></div></section>
-  </main>${footer}`;
+  </main>
+  <button class="down" type="button" aria-label="Próxima parte"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button>${footer}`;
 
 const pic = (p, k, eager) => `<picture><source media="(max-aspect-ratio: 4/5)" srcset="./images/projetos/${p.id}-${k}-m.webp"><img src="./images/projetos/${p.id}-${k}-d.webp" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></picture>`;
 
 const projetos = () => `
-  <main id="conteudo" class="reel" style="--n:${projects.length}">
+  <main id="conteudo" class="reel" style="--n:${projects.length};--rf:${(0.5 / Math.tan(Math.PI / projects.length) + 0.07).toFixed(3)}">
     <h1 class="sr">Projetos</h1>
     <div class="reel-stage">
-      <div class="drum-view" aria-hidden="true"><div class="drum">${projects.map((p, i) => `<div class="panel" data-i="${i}"><img src="./images/projetos/${p.id}-1-d.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} decoding="async" draggable="false"></div>`).join('')}<i class="rim"></i></div></div>
+      <div class="drum-view" aria-hidden="true"><div class="drum">${projects.map((p, i) => `<div class="panel" data-i="${i}" style="--k:${i}"><img src="./images/projetos/${p.id}-1-d.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} decoding="async" draggable="false"></div>`).join('')}<i class="rim"></i></div></div>
       <ol class="reel-list">${projects.map((p, i) => `
         <li data-i="${i}"${i ? '' : ' class="on"'}>
           <h2>${esc(p.name)}</h2>

@@ -57,18 +57,21 @@ main{position:relative;z-index:1}
 .picks b{font:900 clamp(1.9rem,3.3vw,3.7rem)/1 var(--disp);font-variation-settings:"wdth" 70;transition:font-variation-settings .35s var(--out)}
 .picks a.on b,.picks a:focus-visible b{font-variation-settings:"wdth" 118}
 .picks span{font-size:1.05rem;font-weight:600}
+.down{position:fixed;right:var(--pad);bottom:clamp(18px,4svh,36px);z-index:30;width:58px;height:58px;border:0;border-radius:11px;background:var(--plate);color:var(--on-plate);box-shadow:0 6px 0 #000;cursor:pointer;display:grid;place-items:center;transition:transform .14s var(--out),box-shadow .14s var(--out),opacity .3s,visibility 0s}
+.down svg{width:26px;height:26px;animation:nudge 1.8s var(--inout) infinite}
+.down:active{transform:translateY(6px);box-shadow:0 0 0 #000}
+.down.gone{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 [data-theme=dark] :is(.hero-in,.say,.solo){text-shadow:0 1px 14px #1C0F02,0 0 3px #1C0F02}[data-theme=dark] .btn{text-shadow:none}
 
 /* Projetos */
 .reel{height:calc(100svh + (var(--n) - 1)*85svh)}
-.reel-stage{position:sticky;top:0;height:100svh;overflow:hidden;--w:min(51vw,90svh);--h:calc(var(--w)*.625);--r:calc(var(--h)*.93)}
+.reel-stage{position:sticky;top:0;height:100svh;overflow:hidden;--w:min(51vw,90svh);--h:calc(var(--w)*.625);--r:calc(var(--h)*var(--rf,.93))}
 .drum-view{position:absolute;right:calc(var(--pad) + 1vw);top:50%;width:var(--w);height:var(--h);margin-top:calc(var(--h)*-.47);perspective:1700px;cursor:grab;user-select:none}
 .drum-view:active{cursor:grabbing}
 .drum-view::before{content:"";position:absolute;inset:-40svh -20vw}
 .drum-view{transform-style:flat}
 .drum{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1));rotate:y -17deg;will-change:transform}
-.panel{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#D97400;box-shadow:0 0 0 7px #2B1700;transform:rotateX(calc(var(--k)*-60deg)) translateZ(var(--r))}
-.panel:nth-child(1){--k:0}.panel:nth-child(2){--k:1}.panel:nth-child(3){--k:2}.panel:nth-child(4){--k:3}.panel:nth-child(5){--k:4}.panel:nth-child(6){--k:5}
+.panel{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#D97400;box-shadow:0 0 0 7px #2B1700;transform:rotateX(calc(var(--k)*-360deg/var(--n))) translateZ(var(--r))}
 .panel img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:brightness(.62);transition:filter .45s;backface-visibility:hidden}
 .panel.front img{filter:none}
 .rim{position:absolute;left:50%;top:50%;width:calc(var(--r)*2.5);height:calc(var(--r)*2.5);margin:calc(var(--r)*-1.25) 0 0 calc(var(--r)*-1.25);border-radius:50%;background:radial-gradient(circle,var(--base) 0 9%,#2B1700 9.3% 13%,#D91E12 13.3% 82%,#2B1700 82.3%);-webkit-mask:radial-gradient(circle closest-side,#000 90%,transparent 90.5%),repeating-conic-gradient(#000 0 6deg,transparent 6.3deg 12deg);mask:radial-gradient(circle closest-side,#000 90%,transparent 90.5%),repeating-conic-gradient(#000 0 6deg,transparent 6.3deg 12deg)}
@@ -223,8 +226,9 @@ main{position:relative;z-index:1}
   .hero-foot .acts,.say .acts{width:100%;flex-wrap:wrap;gap:16px 12px}.hero-foot .btn,.say .btn{flex:1 1 auto;justify-content:center;padding:17px 16px}
   .say{width:100%;justify-content:flex-end;padding:0 var(--pad) clamp(30px,6svh,60px)}
   .say h2{font-size:clamp(2.7rem,12.6vw,5.4rem)}.say p{margin-top:14px;font-size:1.2rem;max-width:29ch}
-  .picks{margin-top:14px}.picks a{padding:5px 0;justify-content:space-between}.picks span{text-align:right;font-size:.98rem}
-  .reel-stage{--w:min(86vw,58svh)}.drum-view{right:calc(50vw - var(--w)/2);top:29%}.drum{rotate:y -9deg}
+  .picks{margin-top:14px}.picks a{padding:5px 0}
+  .say{padding-bottom:calc(clamp(30px,6svh,60px) + 78px)}.hero-in{padding-bottom:calc(clamp(26px,5svh,54px) + 78px)}
+  .reel-stage{--w:min(80vw,50svh)}.drum-view{right:calc(50vw - var(--w)/2);top:31%}.drum{rotate:y -9deg}
   .reel-list{width:auto;right:var(--pad);top:auto;bottom:clamp(22px,4svh,40px);height:43svh}.reel-list li{justify-content:flex-end;padding:0}
   .reel-list h2{font-size:clamp(2.6rem,12.5vw,5rem)}.reel-list .kind{margin-top:12px}.reel-list p{margin-top:8px;max-width:33ch}.reel-list .btn{margin-top:18px}
   .ticks{right:7px;top:70%;gap:6px}.ticks i{width:5px;height:12px}.ticks i.on{height:26px}

@@ -25,7 +25,7 @@ export const messages = {
 //   d: [x, y] no computador e m: [x, y] no celular, de 0 (esquerda/topo) a 1 (direita/base).
 export const projects = [
   {
-    id: 'stefanelli', name: 'Stefanelli', kind: 'Arquitetura e interiores',
+    id: 'stefanelli', name: 'Escritório de arquitetura', area: 'Arquitetura', kind: 'Arquitetura e interiores',
     text: 'O escritório mostra ==obra por obra==, com material, área e escopo de cada uma.',
     url: '', // o site está fora do ar; preencha para o botão "Visitar o site" aparecer
     scenes: [
@@ -36,7 +36,7 @@ export const projects = [
     ]
   },
   {
-    id: 'nathalia', name: 'Dra. Nathália', kind: 'Dermatologia',
+    id: 'nathalia', name: 'Clínica de dermatologia', area: 'Médicos', kind: 'Saúde',
     text: 'Um site calmo como a consulta, com o ^^agendamento^^ sempre à mão.',
     url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
     scenes: [
@@ -47,14 +47,23 @@ export const projects = [
     ]
   },
   {
-    id: 'id', name: 'ID', kind: 'Agência de identidade',
+    id: 'id', name: 'Agência de publicidade', area: 'Agências de publicidade', kind: 'Social media e audiovisual',
     text: 'A marca da agência vira cenário, navegação e movimento.',
     url: 'https://rick-12q.github.io/ID_WEBSITE/',
     scenes: [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
       { title: 'Serviço por necessidade', text: 'O visitante diz o que precisa e a página mostra o serviço certo.', d: [.3, .82], m: [.5, .8] },
       { title: 'A jornada em oito passos', text: 'O processo da agência vira uma linha que dá para percorrer.', d: [.78, .4], m: [.8, .22] },
-      { title: 'A letra conta a história', text: 'O I de Isa e o d de Duda se encaixam no logotipo.', d: [.78, .5], m: [.4, .5] }
+      { title: 'A letra conta a história', text: 'As iniciais das fundadoras se encaixam no logotipo.', d: [.78, .5], m: [.4, .5] }
+    ]
+  },
+  {
+    id: 'auditoria', name: 'Auditoria de sites', area: 'Auditoria de sites', kind: 'Sistema próprio',
+    text: 'Recebe o endereço, ==testa o site inteiro== e escreve o pedido de correção de cada erro.', url: '',
+    scenes: [
+      { title: 'Um endereço basta', text: 'O sistema acha sozinho todas as páginas do site.', d: [.28, .48], m: [.5, .78] },
+      { title: 'Nota por área', text: 'Desempenho, acessibilidade, SEO e segurança, página por página.', d: [.6, .4], m: [.5, .5] },
+      { title: 'Correção pronta', text: 'Cada problema vira um pedido claro, com a página e o trecho exato.', d: [.5, .5], m: [.5, .5] }
     ]
   },
   {

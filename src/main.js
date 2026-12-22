@@ -86,8 +86,18 @@ const start = {
       field?.go(p);
     };
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
+    // Seta: desce exatamente até a próxima parte, para quem rola rápido no celular
+    const down = $('.down'), last = steps[steps.length - 1];
+    const tops = () => steps.map(s => s.offsetTop);
+    down.addEventListener('click', () => { const t = tops().find(v => v > scrollY + 4); if (t !== undefined) scrollTo({ top: t, behavior: still ? 'instant' : 'smooth' }); });
+    const hide = () => down.classList.toggle('gone', scrollY >= last.offsetTop - 4); addEventListener('scroll', hide, { passive: true }); hide();
     $$('[data-pick]').forEach(a => ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => {
-      $$('[data-pick]').forEach(b => b.classList.toggle('on', a === b)); field?.live(4, `./images/projetos/${a.dataset.pick}-1-d.webp`);
+      // Seta: desce exatamente até a próxima parte, para quem rola rápido no celular
+    const down = $('.down'), last = steps[steps.length - 1];
+    const tops = () => steps.map(s => s.offsetTop);
+    down.addEventListener('click', () => { const t = tops().find(v => v > scrollY + 4); if (t !== undefined) scrollTo({ top: t, behavior: still ? 'instant' : 'smooth' }); });
+    const hide = () => down.classList.toggle('gone', scrollY >= last.offsetTop - 4); addEventListener('scroll', hide, { passive: true }); hide();
+    $$('[data-pick]').forEach(b => b.classList.toggle('on', a === b)); field?.live(4, `./images/projetos/${a.dataset.pick}-1-d.webp`);
       if (t === 'pointerenter') field?.splash(innerWidth * .72, innerHeight * .5, 34, 12);
     })));
   },
