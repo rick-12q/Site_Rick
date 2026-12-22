@@ -27,7 +27,7 @@ export function initReel({ still }) {
   view.addEventListener('click', e => { if (moved > 6) { moved = 0; return; } const hits = document.elementsFromPoint(e.clientX, e.clientY).filter(x => x.matches('.panel')).map(x => +x.dataset.i).sort((a, b) => Math.abs(a - active) - Math.abs(b - active)), i = hits.length ? hits[0] : -1; if (i === active) open(items[i].querySelector('[data-open]').dataset.open); else if (i >= 0) goTo(i); });
 
   // Mergulho
-  const dives = new Map($$('.dive').map(d => [d.id.slice(5), makeDive(d, still)])), order = items.map(l => l.querySelector('[data-open]').dataset.open);
+  const dives = new Map($$('.dive').map(d => [d.id, makeDive(d, still)])), order = items.map(l => l.querySelector('[data-open]').dataset.open);
   let current = null;
   function open(id, { push = true, animate = !still } = {}) {
     if (!dives.has(id)) return; const i = order.indexOf(id);

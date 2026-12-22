@@ -71,7 +71,7 @@ const projetos = () => `
     </div>
   </main>
   ${projects.map((p, i) => { const nx = projects[(i + 1) % projects.length]; return `
-  <dialog class="dive" id="dive-${p.id}" aria-label="${esc(p.name)}">
+  <dialog class="dive" id="${p.id}" aria-label="${esc(p.name)}">
     <div class="dive-scroll" tabindex="0"><div class="dive-track" style="--s:${p.scenes.length}"><div class="dive-stage">
       ${p.scenes.map((s, k) => `<div class="layer" data-d="${s.d}" data-m="${s.m}">${pic(p, k + 1)}</div>`).join('')}
       <div class="layer layer-end"><div class="end">
@@ -117,7 +117,7 @@ const planos = ({ plans }) => `${field}
     </section>
     <section class="compare" aria-labelledby="t-comp">
       <h2 id="t-comp">Todos lado a lado</h2>
-      <ul>${plans.map(p => `<li><h3>${esc(p.nome)}</h3><p>${p.itens.map(esc).join(', ').toLowerCase().replace(/seo/g, 'SEO').replace(/whatsapp/g, 'WhatsApp').replace(/^./, c => c.toUpperCase())}.</p><div><b>${esc(p.preco || 'Sob consulta')}</b><a href="${wa(messages.plano(p.nome))}" ${ext} aria-label="Falar sobre o plano ${esc(p.nome)} no WhatsApp">Falar sobre este</a></div></li>`).join('')}</ul>
+      <ul>${plans.map(p => `<li><h3>${esc(p.nome)}</h3><p>${p.itens.map(esc).join(', ').toLowerCase().replace(/seo/g, 'SEO').replace(/whatsapp/g, 'WhatsApp').replace(/^./, c => c.toUpperCase())}.</p><div><b>${esc(p.preco || 'Sob consulta')}</b><a href="${wa(messages.plano(p.nome))}" ${ext}>Falar sobre este<span class="sr"> plano, ${esc(p.nome)}, no WhatsApp</span></a></div></li>`).join('')}</ul>
       <p class="note">${rich('O valor sai depois de ==uma conversa== sobre o que o seu site precisa fazer.')}</p>
     </section>
   </main>${footer}`;

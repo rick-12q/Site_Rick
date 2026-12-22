@@ -62,8 +62,8 @@ function fitTitle(h) {
 
 /* Destaques: a palavra gigante sobe letra por letra, como os pinos; tudo acende quando entra na tela */
 $$('.fx-big').forEach(el => {
-  const txt = el.textContent; let i = 0; el.setAttribute('aria-label', txt);
-  el.innerHTML = txt.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--i:${i++}">${c}</span>`).join('')}</span>`).join('');
+  const txt = el.textContent; let i = 0;
+  el.innerHTML = `<span class="sr">${txt}</span>` + txt.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--i:${i++}">${c}</span>`).join('')}</span>`).join('');
 });
 const fxs = $$('.fx');
 if (fxs.length) {
