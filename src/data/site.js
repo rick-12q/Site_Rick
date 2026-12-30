@@ -54,7 +54,7 @@ export const projects = [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
       { title: 'Serviço por necessidade', text: 'O visitante diz o que precisa e a página mostra o serviço certo.', d: [.3, .82], m: [.5, .8] },
       { title: 'A jornada em oito passos', text: 'O processo da agência vira uma linha que dá para percorrer.', d: [.78, .4], m: [.8, .22] },
-      { title: 'Conversa pelo segmento', text: 'O visitante escolhe a área do negócio e a conversa já começa no contexto certo.', d: [.78, .5], m: [.4, .5] }
+      { title: 'A letra conta a história', text: 'As iniciais das fundadoras se encaixam no logotipo.', d: [.78, .5], m: [.4, .5] }
     ]
   },
   {
@@ -70,8 +70,10 @@ export const projects = [
     id: 'cardapio', name: 'Plataforma para acompanhamento', kind: 'Sistema próprio e autoral', concept: true,
     text: 'Plataforma completa para você acompanhar de perto a evolução do ==seu site== e ter a possibilidade de enviar ==suas preferências== em todo o processo.', url: '',
     scenes: [
-      { title: 'Fome à primeira vista', text: 'O produto grande, a chamada curta e um botão.', d: [.68, .6], m: [.5, .62] },
-      { title: 'Pedido montado', text: 'Escolheu, somou, enviou. Sem aplicativo e sem taxa por pedido.', d: [.5, .5], m: [.5, .5] }
+      { title: 'Tudo de cada cliente num lugar', text: 'Etapa, pendências e lembretes da semana numa tela só.', d: [.42, .2], m: [.5, .22] },
+      { title: 'Comentário no ponto exato', text: 'Clica na parte do site e escreve o que mudar ali.', d: [.62, .22], m: [.5, .2] },
+      { title: 'O que mudar, em quadro', text: 'Cada pedido vai de a fazer até feito.', d: [.3, .18], m: [.5, .16] },
+      { title: 'O cliente acompanha', text: 'Um link mostra a etapa e as páginas, sem senha.', d: [.8, .35], m: [.5, .78] }
     ]
   },
   {
