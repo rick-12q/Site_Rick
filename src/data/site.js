@@ -25,8 +25,8 @@ export const messages = {
 //   d: [x, y] no computador e m: [x, y] no celular, de 0 (esquerda/topo) a 1 (direita/base).
 export const projects = [
   {
-    id: 'stefanelli', name: 'Escritório de arquitetura', area: 'Arquitetura', kind: 'Arquitetura e interiores',
-    text: 'O escritório mostra ==obra por obra==, com material, área e escopo de cada uma.',
+    id: 'stefanelli', name: 'Escritório de arquitetura', area: 'Arquitetura', kind: 'Escritórios de arquitetura',
+    text: 'Um site refinado, com um visual a ==altura da sua marca==.',
     url: '', // o site está fora do ar; preencha para o botão "Visitar o site" aparecer
     scenes: [
       { title: 'A foto recebe', text: 'A obra ocupa a tela inteira antes de qualquer explicação.', d: [.83, .42], m: [.74, .3] },
@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     id: 'nathalia', name: 'Clínica de dermatologia', area: 'Médicos', kind: 'Saúde',
-    text: 'Um site calmo como a consulta, com o ^^agendamento^^ sempre à mão.',
+    text: 'Sites com um visual mais limpo, ouvindo sempre ^^o cliente^^.',
     url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
     scenes: [
       { title: 'Título com foto dentro', text: 'A especialidade é a primeira coisa que se lê, preenchida com textura de pele.', d: [.8, .46], m: [.5, .66] },
@@ -48,7 +48,7 @@ export const projects = [
   },
   {
     id: 'id', name: 'Agência de publicidade', area: 'Agências de publicidade', kind: 'Social media e audiovisual',
-    text: 'A marca da agência vira cenário, navegação e movimento.',
+    text: 'Um site repleto de animações e criatividade, com uma plataforma de clientes própria.',
     url: 'https://rick-12q.github.io/ID_WEBSITE/',
     scenes: [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
@@ -75,8 +75,8 @@ export const projects = [
     ]
   },
   {
-    id: 'agenda', name: 'Agenda aberta', kind: 'Estúdios, clínicas e salões', concept: true,
-    text: 'Horários livres na tela, reserva em ^^dois toques^^.', url: '',
+    id: 'agenda', name: 'Agenda aberta', kind: 'Escritórios de advocacia', concept: true,
+    text: 'Site com visual sério e imponente, trazendo ^^posicionamento^^ para o seu negócio.', url: '',
     scenes: [
       { title: 'O calendário é a capa', text: 'Quem entra já vê quando pode ir.', d: [.855, .35], m: [.735, .748] },
       { title: 'Horário escolhido', text: 'A mensagem de reserva sai escrita, com dia e hora.', d: [.72, .35], m: [.4, .47] }
