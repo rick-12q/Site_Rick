@@ -95,7 +95,7 @@ const luiz = ({ photo }) => `${field}
     <div class="solo-text">
       <p>${rich('Estudo Engenharia de Controle e Automação na UNESP Sorocaba, e aprendi em ==uma das melhores universidades do Brasil== a desenvolver sites pensados para você.')}</p>
       <p>${rich('Na era da Inteligência Artificial, ter um site diferente da maioria faz você ^^se destacar^^.')}</p>
-      <p>Também atuo na <a href="${profile.agency}" ${ext}>ID</a>, agência identidade.</p>
+      <p>Também atuo na <a href="${profile.agency}" ${ext}>ID</a>, agência identidade, desenvolvendo sites, sistemas e plataformas.</p>
       <div class="acts">${plain('projetos.html', 'Ver projetos')}<a class="btn btn-line" href="${profile.instagram}" ${ext}><span>${profile.instagramLabel}</span></a></div>
     </div>
   </main>${footer}`;
