@@ -41,7 +41,7 @@ export const projects = [
     url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
     scenes: [
       { title: 'Título com foto dentro', text: 'A especialidade é a primeira coisa que se lê, preenchida com textura de pele.', d: [.8, .46], m: [.5, .66] },
-      { title: 'O cartão gira com a rolagem', text: 'De um lado, a médica. Do outro, o convite para marcar a avaliação.', d: [.53, .47], m: [.47, .5] },
+      { title: 'Tratamentos em carrossel', text: 'Os cuidados passam em fila, e cada cartão leva direto ao detalhe.', d: [.53, .47], m: [.47, .5] },
       { title: 'Busca de tratamentos', text: 'Filtro por área e pesquisa pelo nome, tudo na mesma tela.', d: [.2, .87], m: [.5, .72] },
       { title: 'A clínica antes da visita', text: 'O paciente conhece o espaço e já sabe como chegar.', d: [.5, .82], m: [.5, .7] }
     ]
@@ -54,7 +54,7 @@ export const projects = [
       { title: 'As fundadoras na frente', text: 'Quem atende aparece logo na abertura, sem banco de imagem.', d: [.76, .78], m: [.42, .3] },
       { title: 'Serviço por necessidade', text: 'O visitante diz o que precisa e a página mostra o serviço certo.', d: [.3, .82], m: [.5, .8] },
       { title: 'A jornada em oito passos', text: 'O processo da agência vira uma linha que dá para percorrer.', d: [.78, .4], m: [.8, .22] },
-      { title: 'A letra conta a história', text: 'As iniciais das fundadoras se encaixam no logotipo.', d: [.78, .5], m: [.4, .5] }
+      { title: 'Conversa pelo segmento', text: 'O visitante escolhe a área do negócio e a conversa já começa no contexto certo.', d: [.78, .5], m: [.4, .5] }
     ]
   },
   {
