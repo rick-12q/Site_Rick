@@ -84,7 +84,7 @@ export const projects = [
   },
   {
     id: 'orbe', name: 'Produto em cena', kind: 'Você pode sonhar com o visual que quiser.', concept: true,
-    text: 'Um produto só, ==girando na mão== de quem rola a página.', url: '',
+    text: 'Você pode ==sonhar== com o site que quiser, eu estou aqui para realizar este sonho.', url: '',
     scenes: [
       { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
       { title: 'A rolagem explica', text: 'Cada movimento mostra uma qualidade do produto.', d: [.65, .5], m: [.75, .5] }
