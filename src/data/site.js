@@ -83,7 +83,7 @@ export const projects = [
     ]
   },
   {
-    id: 'orbe', name: 'Produto em cena', kind: 'Lançamentos e lojas', concept: true,
+    id: 'orbe', name: 'Produto em cena', kind: 'Você pode sonhar com o visual que quiser.', concept: true,
     text: 'Um produto só, ==girando na mão== de quem rola a página.', url: '',
     scenes: [
       { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
