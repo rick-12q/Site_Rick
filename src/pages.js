@@ -3,6 +3,7 @@ import { profile, messages, projects } from './data/site.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Destaques no texto:  ==marca-texto==   ^^gigante^^  (podem ficar um dentro do outro)
+const bare = s => String(s ?? '').replace(/==|\^\^/g, ''); // nome sem as marcas de destaque
 const rich = s => esc(s)
   .replace(/\^\^(.+?)\^\^/g, '<strong class="fx fx-big">$1</strong>')
   .replace(/==(.+?)==/g, '<mark class="fx fx-mark">$1</mark>');
@@ -63,7 +64,7 @@ const projetos = () => `
       <div class="drum-view" aria-hidden="true"><div class="drum">${projects.map((p, i) => `<div class="panel" data-i="${i}" style="--k:${i}"><img src="./images/projetos/${p.id}-1-d.webp" alt="" ${i > 1 ? 'loading="lazy"' : ''} decoding="async" draggable="false"></div>`).join('')}<i class="rim"></i></div></div>
       <ol class="reel-list">${projects.map((p, i) => `
         <li data-i="${i}"${i ? '' : ' class="on"'}>
-          <h2>${esc(p.name)}</h2>
+          <h2${Math.max(...bare(p.name).split(' ').map(w => w.length)) > 11 ? ' class="long"' : ''}>${rich(p.name)}</h2>
           <p class="kind">${esc(p.kind)}${p.concept ? '' : ''}</p>
           <p>${rich(p.text)}</p>
           <a class="btn btn-red" href="#${p.id}" data-open="${p.id}"><span>${p.concept ? 'Entrar na ideia' : 'Entrar no projeto'}</span>${icon.go}</a>
@@ -72,14 +73,14 @@ const projetos = () => `
     </div>
   </main>
   ${projects.map((p, i) => { const nx = projects[(i + 1) % projects.length]; return `
-  <dialog class="dive" id="${p.id}" aria-label="${esc(p.name)}">
+  <dialog class="dive" id="${p.id}" aria-label="${esc(bare(p.name))}">
     <div class="dive-scroll" tabindex="0"><div class="dive-track" style="--s:${p.scenes.length}"><div class="dive-stage">
       ${p.scenes.map((s, k) => `<div class="layer" data-d="${s.d}" data-m="${s.m}">${pic(p, k + 1)}</div>`).join('')}
       <div class="layer layer-end"><div class="end">
         <h2>${p.concept ? 'Quer uma dessas?' : esc(p.name)}</h2>
         <p>${p.concept ? 'Esta é uma ideia pronta para virar projeto. Dá para adaptar ao seu negócio.' : rich(p.text)}</p>
-        <div class="acts">${p.url ? `<a class="btn btn-ink" href="${esc(p.url)}" ${ext}><span>Visitar o site</span>${icon.go}</a>` : ''}${red(wa(messages.projeto(p.name)), 'Quero algo assim')}</div>
-        <button class="next" type="button" data-next="${nx.id}"><span>Próximo</span><b>${esc(nx.name)}</b></button>
+        <div class="acts">${p.url ? `<a class="btn btn-ink" href="${esc(p.url)}" ${ext}><span>Visitar o site</span>${icon.go}</a>` : ''}${red(wa(messages.projeto(bare(p.name))), 'Quero algo assim')}</div>
+        <button class="next" type="button" data-next="${nx.id}"><span>Próximo</span><b>${esc(bare(nx.name))}</b></button>
       </div></div>
     </div></div></div>
     <div class="caps">${p.scenes.map(s => `<div class="cap"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>

@@ -25,7 +25,7 @@ export const messages = {
 //   d: [x, y] no computador e m: [x, y] no celular, de 0 (esquerda/topo) a 1 (direita/base).
 export const projects = [
   {
-    id: 'stefanelli', name: 'Escritório de arquitetura', area: 'Arquitetura', kind: 'Escritórios de arquitetura',
+    id: 'stefanelli', name: 'Visual Refinado', area: 'Arquitetura', kind: 'Escritórios de arquitetura',
     text: 'Um site refinado, com um visual a ==altura da sua marca==.',
     url: '', // o site está fora do ar; preencha para o botão "Visitar o site" aparecer
     scenes: [
@@ -36,7 +36,7 @@ export const projects = [
     ]
   },
   {
-    id: 'nathalia', name: 'Clínica de dermatologia', area: 'Médicos', kind: 'Saúde',
+    id: 'nathalia', name: 'Visual Limpo', area: 'Médicos', kind: 'Saúde',
     text: 'Sites com um visual mais limpo, ouvindo sempre ^^o cliente^^.',
     url: 'https://rick-12q.github.io/Site_Dra_Nathalia/',
     scenes: [
@@ -47,7 +47,7 @@ export const projects = [
     ]
   },
   {
-    id: 'id', name: 'Agência de publicidade', area: 'Agências de publicidade', kind: 'Social media e audiovisual',
+    id: 'id', name: 'Visual criativo', area: 'Agências de publicidade', kind: 'Social media e audiovisual',
     text: 'Um site repleto de animações e criatividade, com uma plataforma de clientes própria.',
     url: 'https://rick-12q.github.io/ID_WEBSITE/',
     scenes: [
@@ -67,7 +67,7 @@ export const projects = [
     ]
   },
   {
-    id: 'cardapio', name: 'Cardápio que vende', kind: 'Sistema próprio e autoral', concept: true,
+    id: 'cardapio', name: 'Plataforma para acompanhamento', kind: 'Sistema próprio e autoral', concept: true,
     text: 'Plataforma completa para você acompanhar de perto a evolução do ==seu site== e ter a possibilidade de enviar ==suas preferências== em todo o processo.', url: '',
     scenes: [
       { title: 'Fome à primeira vista', text: 'O produto grande, a chamada curta e um botão.', d: [.68, .6], m: [.5, .62] },
@@ -75,7 +75,7 @@ export const projects = [
     ]
   },
   {
-    id: 'agenda', name: 'Agenda aberta', kind: 'Escritórios de advocacia', concept: true,
+    id: 'agenda', name: 'Visual imponente', kind: 'Escritórios de advocacia', concept: true,
     text: 'Site com visual imponente, trazendo ^^posicionamento^^ para o seu negócio.', url: '',
     scenes: [
       { title: 'O calendário é a capa', text: 'Quem entra já vê quando pode ir.', d: [.855, .35], m: [.735, .748] },
@@ -83,7 +83,7 @@ export const projects = [
     ]
   },
   {
-    id: 'orbe', name: 'Produto em cena', kind: 'Você pode sonhar com o visual que quiser.', concept: true,
+    id: 'orbe', name: 'O visual que ==você== sonhar', kind: 'Você pode sonhar com o visual que quiser.', concept: true,
     text: 'Você pode ==sonhar== com o site que quiser, eu estou aqui para realizar este sonho.', url: '',
     scenes: [
       { title: 'O produto no centro', text: 'Nada disputa atenção com o que está à venda.', d: [.5, .5], m: [.5, .5] },
