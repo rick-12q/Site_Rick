@@ -58,8 +58,8 @@ export const projects = [
     ]
   },
   {
-    id: 'auditoria', name: 'Auditoria de sites', area: 'Auditoria de sites', kind: 'Sistema próprio',
-    text: 'Recebe o endereço, ==testa o site inteiro== e escreve o pedido de correção de cada erro.', url: '',
+    id: 'auditoria', name: 'Auditoria de sites', area: 'Auditoria de sites', kind: 'Sistema próprio e autoral',
+    text: 'Sistema moderno e diferencial, ==testa o site inteiro== e escreve o pedido de correção de cada erro.', url: '',
     scenes: [
       { title: 'Um endereço basta', text: 'O sistema acha sozinho todas as páginas do site.', d: [.28, .48], m: [.5, .78] },
       { title: 'Nota por área', text: 'Desempenho, acessibilidade, SEO e segurança, página por página.', d: [.6, .4], m: [.5, .5] },
@@ -67,8 +67,8 @@ export const projects = [
     ]
   },
   {
-    id: 'cardapio', name: 'Cardápio que vende', kind: 'Lanchonetes e restaurantes', concept: true,
-    text: 'O cliente monta o pedido no site e ele chega ==pronto no seu WhatsApp==.', url: '',
+    id: 'cardapio', name: 'Cardápio que vende', kind: 'Sistema próprio e autoral', concept: true,
+    text: 'Plataforma completa para você acompanhar de perto a evolução do ==seu site== e ter a possibilidade de enviar ==suas preferências== em todo o processo.', url: '',
     scenes: [
       { title: 'Fome à primeira vista', text: 'O produto grande, a chamada curta e um botão.', d: [.68, .6], m: [.5, .62] },
       { title: 'Pedido montado', text: 'Escolheu, somou, enviou. Sem aplicativo e sem taxa por pedido.', d: [.5, .5], m: [.5, .5] }

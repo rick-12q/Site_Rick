@@ -64,7 +64,7 @@ const projetos = () => `
       <ol class="reel-list">${projects.map((p, i) => `
         <li data-i="${i}"${i ? '' : ' class="on"'}>
           <h2>${esc(p.name)}</h2>
-          <p class="kind">${esc(p.kind)}${p.concept ? '<em>Ideia, não é cliente</em>' : ''}</p>
+          <p class="kind">${esc(p.kind)}${p.concept ? '<em>para melhora nossa comunicação</em>' : ''}</p>
           <p>${rich(p.text)}</p>
           <a class="btn btn-red" href="#${p.id}" data-open="${p.id}"><span>${p.concept ? 'Entrar na ideia' : 'Entrar no projeto'}</span>${icon.go}</a>
         </li>`).join('')}</ol>
