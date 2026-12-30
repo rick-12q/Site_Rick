@@ -76,7 +76,7 @@ export const projects = [
   },
   {
     id: 'agenda', name: 'Agenda aberta', kind: 'Escritórios de advocacia', concept: true,
-    text: 'Site com visual sério e imponente, trazendo ^^posicionamento^^ para o seu negócio.', url: '',
+    text: 'Site com visual imponente, trazendo ^^posicionamento^^ para o seu negócio.', url: '',
     scenes: [
       { title: 'O calendário é a capa', text: 'Quem entra já vê quando pode ir.', d: [.855, .35], m: [.735, .748] },
       { title: 'Horário escolhido', text: 'A mensagem de reserva sai escrita, com dia e hora.', d: [.72, .35], m: [.4, .47] }
