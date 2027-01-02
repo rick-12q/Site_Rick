@@ -118,7 +118,7 @@ const planos = ({ plans }) => `${field}
         </article>`).join('')}</div>
     </section>
     <section class="compare" aria-labelledby="t-comp">
-      <h2 id="t-comp">Todos lado a lado</h2>
+      <h2 id="t-comp">Todos juntos</h2>
       <ul>${plans.map(p => `<li><h3>${esc(p.nome)}</h3><p>${p.itens.map(esc).join(', ').toLowerCase().replace(/seo/g, 'SEO').replace(/whatsapp/g, 'WhatsApp').replace(/^./, c => c.toUpperCase())}.</p><div><b>${esc(p.preco || 'Sob consulta')}</b><a href="${wa(messages.plano(p.nome))}" ${ext}>Falar sobre este<span class="sr"> plano, ${esc(p.nome)}, no WhatsApp</span></a></div></li>`).join('')}</ul>
       <p class="note">${rich('O valor sai depois de ==uma conversa== sobre o que o seu site precisa fazer.')}</p>
     </section>
